@@ -20,6 +20,8 @@ public class CameraController : MonoBehaviour
     private float timeBtwPhotos;
     [SerializeField] private float timeBtwPhotosSetter;
     [SerializeField] private CameraHitDetection cameraHitDetection;
+    //is taking photo bool is used for object to see if player is taking a photo
+    public bool isTakingPhoto = false; 
 
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
@@ -37,6 +39,21 @@ public class CameraController : MonoBehaviour
 
     [Header("Camera State")]
     public CameraState cameraState;
+
+    //Camera Controller instance
+    public static CameraController Instance;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            Instance = this;    
+        }
+    }
 
     public enum CameraState
     {
@@ -80,6 +97,8 @@ public class CameraController : MonoBehaviour
             yield break; // Exit the coroutine if the photo limit is reached
           
         }
+        //player is now taking photo, this bool is for any object checking if player is taking a photo
+        isTakingPhoto = true;
         //play audio
         PlayAudio(captureClip);
         //trigger camera flash
@@ -127,6 +146,7 @@ public class CameraController : MonoBehaviour
         {
             CreatureController.Instance.CreatureDetected();
         }
+        
 
      
         // Display the captured photo
@@ -149,6 +169,9 @@ public class CameraController : MonoBehaviour
         timeBtwPhotos = timeBtwPhotosSetter;
 
         Debug.Log("Photo saved to: " + path);
+
+        //player is no longer taking a photo
+        isTakingPhoto = false;
     }
 
 

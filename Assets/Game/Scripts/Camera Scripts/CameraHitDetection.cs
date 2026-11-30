@@ -11,6 +11,13 @@ public class CameraHitDetection : MonoBehaviour
             isCreatureInCamera = true;
         }
 
+        if (other.gameObject.GetComponent<IPhotographable>() != null)
+        {
+            other.gameObject.GetComponent<IPhotographable>().SetInCameraBool(true);
+        }
+
+        Debug.Log(other.gameObject.name);
+
     }
 
     void OnTriggerExit(Collider other)
@@ -18,6 +25,12 @@ public class CameraHitDetection : MonoBehaviour
         if (other.gameObject.CompareTag("Creature"))
         {
             isCreatureInCamera = false; 
+        }
+
+
+        if (other.gameObject.GetComponent<IPhotographable>() != null)
+        {
+            other.gameObject.GetComponent<IPhotographable>().SetInCameraBool(false);
         }
     }
 

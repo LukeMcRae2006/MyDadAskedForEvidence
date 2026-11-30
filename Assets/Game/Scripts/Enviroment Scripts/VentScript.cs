@@ -24,6 +24,7 @@ public class VentScript : MonoBehaviour, IInteractable, IApproachable
 
     public void SetApproachDetection(bool isDetected)
     {
+        
         RoomManager.Instance.isVentDetected = isDetected;
     }
 }
