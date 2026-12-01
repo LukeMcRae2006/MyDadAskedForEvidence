@@ -24,6 +24,10 @@ public class TutorialManager : MonoBehaviour
     //state check if they already ran. Basically we do this so state1 doesnt show a text like a million times
     private bool stateRan = false;
     
+    [Header("Reference to Script Objects For Tutorial")]
+    [SerializeField] private PhotoObjectScript bearPhotoScript, ballPhotoScript;
+    [SerializeField] private GameObject creatureObject;
+    [SerializeField] private BedScript bedScript;
     
 
     public static TutorialManager Instance;
@@ -39,19 +43,14 @@ public class TutorialManager : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-        
-    }
 
     public enum TutorialState
     {
         task1, //take photo of teddy bear
         task2, //take photo of the ball
         task3, //take photo of object in closet....
-        task4 //get into bed, doing this goes to the next level
+        task4, //get into bed, doing this goes to the next level
+        task5 //check if player is in bed
           
 
     }
@@ -78,6 +77,9 @@ public class TutorialManager : MonoBehaviour
                 case TutorialState.task4:
                     Task4();
                     break;
+                case TutorialState.task5:
+                    Task5();
+                    break;
                
 
 
@@ -91,12 +93,14 @@ public class TutorialManager : MonoBehaviour
     {
         stateRan = true;
         ShowText("Take A Photo Of Gilbin The Bear");
+        bearPhotoScript.enabled = true;
     }
 
     private void Task2()
     {
         stateRan = true;
         ShowText("Take A Photo Of The Ball!");
+        ballPhotoScript.enabled = true;
 
     } 
     
@@ -104,20 +108,38 @@ public class TutorialManager : MonoBehaviour
     {
         stateRan = true;
         ShowText("I heard something in the closet, let's take a photo of it!");
+        creatureObject.SetActive(true);
     }
 
     private void Task4()
     {
         stateRan = true;
+        
+        ShowText("Oh?...");
         ShowText("I think it's gone?");
         ShowText("Let's delete those photots and go to sleep..");
         ShowText("Edit [E] and delete photos [LMB] before sleeping");
+        bedScript.enabled = true;
+        state = TutorialState.task5;
+        stateRan = false;
+
 
     }
 
     private void Task5()
     {
-
+        //check if player is resting, if so onto next level
+      
+        if(PlayerController.Instance.playerState == PlayerController.PlayerState.Resting)
+        {
+            
+            if(GameManager.Instance != null){
+            GameManager.Instance.LoadLevel();
+           
+            }
+           
+            
+        }
     }
 
 

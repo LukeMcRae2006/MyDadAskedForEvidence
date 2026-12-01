@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         loadingUI.SetBool("Loading", false);
+        
     }
 
     private void OnEnable()
@@ -43,6 +44,8 @@ public class GameManager : MonoBehaviour
     {
         //when a scene loads exit from the loadingui state
         loadingUI.SetBool("Loading", false);
+        loadToScene = null;
+        currentLevelIndex =  UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;;
     }
 
 
@@ -53,7 +56,8 @@ public class GameManager : MonoBehaviour
     {
         if(loadToScene == null)
         {
-            loadToScene = StartCoroutine(LoadToScene(currentLevelIndex));
+            loadToScene = StartCoroutine(LoadToScene(currentLevelIndex+1));
+           
         }
     }
 
@@ -61,6 +65,7 @@ public class GameManager : MonoBehaviour
     {
         
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+       
     }
 
     private IEnumerator LoadToScene(int index)
@@ -69,6 +74,7 @@ public class GameManager : MonoBehaviour
         loadingUI.SetBool("Loading", true);
         yield return new WaitForSeconds(2f);
         //note for next time, do not make a public singleton called scene manager... 
+        Debug.Log("About To Load Scene With Index: " + index);
         UnityEngine.SceneManagement.SceneManager.LoadScene(index);
        
     }

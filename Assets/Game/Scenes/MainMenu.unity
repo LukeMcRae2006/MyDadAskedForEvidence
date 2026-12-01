@@ -2332,7 +2332,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90f7828bf8fe1254ab21164f58a6266c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  currentLevelIndex: 1
+  currentLevelIndex: 0
   loadingUI: {fileID: 973363469}
 --- !u!4 &499806031028435015 stripped
 Transform:

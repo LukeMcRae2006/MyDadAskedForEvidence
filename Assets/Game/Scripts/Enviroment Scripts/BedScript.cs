@@ -2,9 +2,23 @@ using UnityEngine;
 
 public class BedScript : MonoBehaviour, IInteractable
 {
-  private bool playerInBed = true;
+  private bool playerInBed = false;
     [SerializeField] private AudioSource bedAudio;
     [SerializeField] private AudioClip getInClip, getOutClip;
+
+    private void Start()
+    {
+        if(PlayerController.Instance != null )
+        {
+            if(PlayerController.Instance.playerState == PlayerController.PlayerState.Resting){
+            playerInBed = true;
+            }
+        }
+        else
+        {
+            playerInBed = false;
+        }
+    }
     public void Interact()
     {
         if(playerInBed)

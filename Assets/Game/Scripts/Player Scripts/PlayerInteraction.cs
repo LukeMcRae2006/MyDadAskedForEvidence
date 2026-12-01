@@ -49,7 +49,9 @@ public class PlayerInteraction : MonoBehaviour
     void OnDisable()
     {
         //on disable, make sure to disable the interact crosshair
+        if(interactCrosshair != null){
         interactCrosshair.enabled = false;
+        }
     }
 
     // Update is called once per frame
