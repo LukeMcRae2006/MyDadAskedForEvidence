@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,7 +8,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     [Header("Loading Levels")]
-    public int currentLevelIndex = 1; //1 means level 1, 2 means level 2, 3 means level 3. lol. 0 is main menu
+    public int currentLevelIndex;
+    public int nextLevelIndex;
     private Coroutine loadToScene;
     [SerializeField] private Animator loadingUI;
 
@@ -27,7 +29,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         loadingUI.SetBool("Loading", false);
-        
+        currentLevelIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+
     }
 
     private void OnEnable()
@@ -45,7 +48,12 @@ public class GameManager : MonoBehaviour
         //when a scene loads exit from the loadingui state
         loadingUI.SetBool("Loading", false);
         loadToScene = null;
-        currentLevelIndex =  UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;;
+        currentLevelIndex =  UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+    }
+
+    public void SetNextLevel(int currentIndex)
+    {
+
     }
 
 

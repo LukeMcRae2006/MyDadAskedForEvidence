@@ -90,6 +90,10 @@ public class SceneManager : MonoBehaviour
         {
             GameManager.Instance.LoadMainMenu();
         }
+        else
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        }
        
     }
 
