@@ -97,6 +97,18 @@ public class SceneManager : MonoBehaviour
        
     }
 
+    public void LoadNextLevel()
+    {
+           if (GameManager.Instance != null)
+        {
+            GameManager.Instance.LoadLevel();
+        }
+        else
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        }
+    }
+
 
     public void GameOver()
     {

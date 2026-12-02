@@ -92,14 +92,16 @@ public class TutorialManager : MonoBehaviour
     private void Task1()
     {
         stateRan = true;
-        ShowText("Take A Photo Of Gilbin The Bear");
+        
+        ShowText("Take A Photo Of Gilbin The Bear (RMB) -> (LMB)");
         bearPhotoScript.enabled = true;
     }
 
     private void Task2()
     {
         stateRan = true;
-        ShowText("Take A Photo Of The Ball!");
+        ShowText("Hmm..");
+        ShowText("Let's Take A Photo Of The Ball!");
         ballPhotoScript.enabled = true;
 
     } 
@@ -107,6 +109,7 @@ public class TutorialManager : MonoBehaviour
     private void Task3()
     {
         stateRan = true;
+        ShowText("Huh?..");
         ShowText("I heard something in the closet, let's take a photo of it!");
         creatureObject.SetActive(true);
     }

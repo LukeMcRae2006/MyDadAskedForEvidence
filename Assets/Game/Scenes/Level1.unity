@@ -862,6 +862,10 @@ PlayableDirector:
     value: {fileID: 2137810825}
   - key: {fileID: 6540694230602177736, guid: 6fdb52e50f653b444a9e1d74932dfaba, type: 2}
     value: {fileID: 1267240574}
+  - key: {fileID: -7618798043130163107, guid: 6fdb52e50f653b444a9e1d74932dfaba, type: 2}
+    value: {fileID: 1257265047}
+  - key: {fileID: 1969011759649758912, guid: 6fdb52e50f653b444a9e1d74932dfaba, type: 2}
+    value: {fileID: 1257265047}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &691735214
@@ -1778,7 +1782,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneManager
   clock: {fileID: 3015048621054633728}
   hour: 3
-  inGameMinute: 3
+  inGameMinute: 20
   hourCompleted: 0
   victoryTimeline: {fileID: 1366537948}
   gameOverTimeline: {fileID: 691735212}
@@ -1797,12 +1801,27 @@ MonoBehaviour:
   m_Events:
     m_Signals:
     - {fileID: 11400000, guid: 0f5a3588e7be3ca459d8c63170445b74, type: 2}
+    - {fileID: 11400000, guid: 68f8cd3cacfda3642be0cebe8ab88d96, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 1257265046}
           m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
           m_MethodName: LoadMainMenu
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1257265046}
+          m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
+          m_MethodName: LoadNextLevel
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -4630,10 +4649,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 4277182900980091818, guid: 86c20239fe8e590478399915d8c578b0, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4601354282795632920, guid: 86c20239fe8e590478399915d8c578b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.37199974
@@ -5928,6 +5943,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1072171721}
     - target: {fileID: 3915057497976784115, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
+      propertyPath: doorProb
+      value: 99
+      objectReference: {fileID: 0}
+    - target: {fileID: 3915057497976784115, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
+      propertyPath: closetProb
+      value: 56
+      objectReference: {fileID: 0}
+    - target: {fileID: 3915057497976784115, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
       propertyPath: doorScript
       value: 
       objectReference: {fileID: 9151972441945250091}
@@ -5945,7 +5968,7 @@ PrefabInstance:
       objectReference: {fileID: 7104672601779856541}
     - target: {fileID: 3915057497976784115, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
       propertyPath: maxThinkingDelaySetter
-      value: 8
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3915057497976784115, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
       propertyPath: minThinkingDelaySetter
@@ -5961,7 +5984,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3915057497976784115, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
       propertyPath: firstThinkingDelaySetter
-      value: 8
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 3915057497976784115, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
       propertyPath: closetApproachTimerSetter
@@ -6006,6 +6029,14 @@ PrefabInstance:
     - target: {fileID: 7424546287981913504, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
       propertyPath: m_Name
       value: Creature
+      objectReference: {fileID: 0}
+    - target: {fileID: 7930204590821388764, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 8fc21a102f912f34a9d8f3ec3a80f63d, type: 3}
+    - target: {fileID: 7930204590821388764, guid: eb7aa354fc0339141a6ef9bbdccd4536, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 0.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
