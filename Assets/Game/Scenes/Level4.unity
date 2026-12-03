@@ -993,6 +993,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75fe0442fe5145547bda26f587cea580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OnTriggerGoToMainMenu
+  DemoUI: {fileID: 168399555}
 --- !u!1 &579365887
 GameObject:
   m_ObjectHideFlags: 0
