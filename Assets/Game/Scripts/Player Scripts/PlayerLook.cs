@@ -110,6 +110,14 @@ public class PlayerLook : MonoBehaviour
         FindVisibleTargets();
         FindVisibleApproaches();
         RoomManager.Instance.creatureIsBeingSeen = playerCanSeeCreature;
+        if(SettingsManager.Instance != null && SettingsManager.Instance.IsPaused)
+        {
+            Cursor.lockState = CursorLockMode.None;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
     }
 
     #region Baisc Player Look Controls

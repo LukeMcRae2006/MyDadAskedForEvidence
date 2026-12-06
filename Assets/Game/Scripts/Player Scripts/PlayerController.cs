@@ -62,7 +62,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
        
-       
+       if(SettingsManager.Instance != null && SettingsManager.Instance.IsPaused)
+        {
+            return;
+        }
 
         switch(playerState)
         {
