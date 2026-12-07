@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class SettingsManager : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class SettingsManager : MonoBehaviour
     
     [SerializeField] private GameObject pauseMenuUI;
     public static SettingsManager Instance;
+    [SerializeField] private GameObject returnToMainMenuButton;
 
     public bool IsPaused { get; private set; } = false;
   
@@ -36,6 +38,19 @@ public class SettingsManager : MonoBehaviour
             TogglePauseMenu();
         }
 
+        if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "MainMenu")
+        {
+            //if the scene is not main menu then set the return to main menu button to active
+            returnToMainMenuButton.SetActive(true);
+        }
+        else
+        {
+            returnToMainMenuButton.SetActive(false);
+            //set cursor to visible since we are on the main menu scene
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
     }
    
 
@@ -45,13 +60,23 @@ public class SettingsManager : MonoBehaviour
         pauseMenuUI.SetActive(!pauseMenuUI.activeSelf);
         IsPaused = pauseMenuUI.activeSelf;
 
-        if(IsPaused == false)
+        if(IsPaused == false && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "MainMenu")
         {
             //if paused == false then just set curosr to locked and invisible so player doesnt have to re click the game to play
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
 
+    }
+
+    public void QuitApplication()
+    {
+        Application.Quit();
+    }
+
+    public void ReturnToMainMenu()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
     }
 
     public void ToggleFullscreen(bool isFullscreen)
